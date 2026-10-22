@@ -1,66 +1,46 @@
-import type { EcoKey, FlowStep, SkillGroup } from "@/types";
+import type { SkillCategory } from "@/types";
 
-export const flow: FlowStep[] = [
+export const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend",
-    items: ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "Redux Toolkit"],
+    id: "languages",
+    category: "Programming Languages",
+    badge: "Core Systems",
+    description: "Object-oriented and system-level languages for algorithmic problem solving and backend development.",
+    skills: ["Java (OOP)", "JavaScript (ES6+)", "TypeScript", "Python", "C++", "SQL"],
   },
-  { title: "Backend", items: ["Node.js", "Express.js", "Java", "Spring", "Hibernate"] },
-  { title: "Database", items: ["SQL", "MySQL", "MongoDB"] },
-  { title: "API", items: ["REST APIs", "AJAX"] },
-];
-
-export const skillGroups: SkillGroup[] = [
   {
-    id: "java",
-    title: "Java development",
-    items: ["Java", "OOP", "JDBC", "Maven", "MySQL", "Spring", "Hibernate", "REST APIs"],
-    emphasis: true,
-    eco: "java",
+    id: "frontend",
+    category: "Frontend Development",
+    badge: "Client Architecture",
+    description: "Component architectures, state stores, and responsive interfaces built with modern web frameworks.",
+    skills: ["React.js", "Next.js", "Redux Toolkit", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
   },
-  { id: "languages", title: "Languages", items: ["Java", "JavaScript", "TypeScript", "Python", "C++"] },
-  { id: "fundamentals", title: "Fundamentals", items: ["Data structures & algorithms", "OOP"] },
   {
-    id: "ai",
-    title: "AI / ML and data",
-    items: ["Scikit-learn", "Content-based filtering", "Data analytics"],
-    eco: "ai",
+    id: "backend",
+    category: "Backend Development",
+    badge: "API & Services",
+    description: "Server runtimes, modular application servers, database connectors, and REST endpoints.",
+    skills: ["Node.js", "Express.js", "RESTful APIs", "JDBC", "Spring Framework", "Hibernate ORM"],
+  },
+  {
+    id: "databases",
+    category: "Databases & Storage",
+    badge: "Persistence",
+    description: "Relational database modeling, query design, document persistence, and ACID transaction integrity.",
+    skills: ["MySQL", "PostgreSQL", "MongoDB", "Relational Schema Design", "Query Optimization"],
   },
   {
     id: "tools",
-    title: "Tools",
-    items: ["Git", "GitHub", "Maven", "VS Code", "Eclipse", "MySQL Workbench", "Figma"],
+    category: "Tools & Platforms",
+    badge: "DevOps & Environment",
+    description: "Version control systems, build automation pipelines, IDEs, and API testing suites.",
+    skills: ["Git & GitHub", "Maven", "VS Code", "Eclipse IDE", "MySQL Workbench", "Postman", "Figma"],
   },
-];
-
-/** Technologies that light up together when a focus area is selected. */
-export const ecosystems: Record<EcoKey, string[]> = {
-  java: ["Java", "OOP", "JDBC", "Maven", "MySQL", "SQL", "Spring", "Hibernate", "REST APIs", "Eclipse", "MySQL Workbench"],
-  fullstack: [
-    "JavaScript",
-    "TypeScript",
-    "React.js",
-    "Next.js",
-    "HTML",
-    "CSS",
-    "Tailwind CSS",
-    "Bootstrap",
-    "Redux Toolkit",
-    "Node.js",
-    "Express.js",
-    "SQL",
-    "MySQL",
-    "MongoDB",
-    "REST APIs",
-    "AJAX",
-    "Git",
-    "GitHub",
-  ],
-  ai: ["Python", "Scikit-learn", "Content-based filtering", "Data analytics"],
-};
-
-export const ecoButtons: { key: EcoKey; label: string }[] = [
-  { key: "java", label: "Java" },
-  { key: "fullstack", label: "Full stack" },
-  { key: "ai", label: "AI & data" },
+  {
+    id: "ai-data",
+    category: "AI / ML & Data Analytics",
+    badge: "Academic Specialization",
+    description: "Applied machine learning pipelines, recommendation systems, and exploratory data analytics.",
+    skills: ["Python", "Scikit-learn", "Content-Based Filtering", "Data Preprocessing", "Data Analytics"],
+  },
 ];

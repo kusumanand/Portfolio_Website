@@ -11,11 +11,15 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article className={`project${project.featured ? " featured" : ""} reveal`} aria-labelledby={titleId}>
       <div className="viz" aria-hidden="true">
+        <div className="viz-header">
+          <span className="viz-badge">{project.tag}</span>
+          <span className="viz-system-tag">SYSTEM // {project.id.toUpperCase()}</span>
+        </div>
         <ol className="vflow">
           {project.preview.map((node) => (
             <li key={node.label}>
               <small>{node.label}</small>
-              {node.value}
+              <span>{node.value}</span>
             </li>
           ))}
         </ol>
@@ -23,7 +27,10 @@ function ProjectCard({ project }: { project: Project }) {
 
       <div className="p-main">
         <div>
-          <p className="p-tag">{project.tag}</p>
+          <div className="p-badge-row">
+            <span className="p-tag">{project.tag}</span>
+            {project.featured && <span className="p-featured-badge">FLAGSHIP</span>}
+          </div>
           <h3 id={titleId}>{project.title}</h3>
           <p className="p-line">{project.tagline}</p>
           <p className="p-desc">{project.description}</p>
@@ -32,16 +39,18 @@ function ProjectCard({ project }: { project: Project }) {
             <b>My contribution:</b> {project.contribution}
           </p>
           <div className="p-actions">
-            <a
-              className="btn btn-secondary btn-sm"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} source code on GitHub (opens in a new tab)`}
-            >
-              <GitHubIcon />
-              GitHub Repository
-            </a>
+            {project.githubUrl && (
+              <a
+                className="btn btn-secondary btn-sm"
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source code on GitHub (opens in a new tab)`}
+              >
+                <GitHubIcon />
+                <span>GitHub Repository</span>
+              </a>
+            )}
             {project.liveUrl && (
               <a
                 className="btn btn-primary btn-sm"
@@ -50,7 +59,7 @@ function ProjectCard({ project }: { project: Project }) {
                 rel="noopener noreferrer"
                 aria-label={`${project.title} live demo (opens in a new tab)`}
               >
-                Live Demo
+                <span>Live Demo</span>
                 <ExternalIcon />
               </a>
             )}
@@ -80,28 +89,28 @@ function ProjectCard({ project }: { project: Project }) {
       {caseStudy && (
         <details className="case">
           <summary>
-            Read the case study
+            <span>Read Architecture Case Study</span>
             <ChevronIcon />
           </summary>
           <div className="case-body">
             <div>
-              <h4>Problem</h4>
+              <h4>Problem Statement</h4>
               <p>{caseStudy.problem}</p>
             </div>
             <div>
-              <h4>Solution</h4>
+              <h4>Architectural Solution</h4>
               <p>{caseStudy.solution}</p>
             </div>
             <div>
-              <h4>Architecture</h4>
+              <h4>Core Architecture</h4>
               <p>{caseStudy.architecture}</p>
             </div>
             <div>
-              <h4>Key engineering work</h4>
+              <h4>Key Engineering Work</h4>
               <p>{caseStudy.work}</p>
             </div>
             <div className="full">
-              <h4>Outcome</h4>
+              <h4>System Outcome</h4>
               <p>{caseStudy.outcome}</p>
             </div>
           </div>
@@ -116,8 +125,17 @@ export default function Projects() {
     <section id="projects" className="dark" aria-labelledby="proj-title">
       <div className="wrap">
         <div className="sec-head reveal">
-          <h2 id="proj-title">Selected Projects</h2>
-          <p>A deployed Next.js application, two Java and MySQL applications, and one applied machine learning project.</p>
+          <div className="sec-eyebrow">
+            <span className="sec-num">03</span>
+            <span className="sec-line" aria-hidden="true" />
+            <span className="sec-label">FEATURED PROJECTS</span>
+          </div>
+          <h2 id="proj-title">
+            Selected Work &amp; <span className="gradient-text">Architectures</span>.
+          </h2>
+          <p>
+            Production web applications, multi-tenant SaaS, and database-backed Java systems with documented architecture case studies.
+          </p>
         </div>
         <div className="projects">
           {projects.map((project) => (
@@ -125,11 +143,10 @@ export default function Projects() {
           ))}
         </div>
         <p className="more reveal">
-          More of my code is on{" "}
+          More repositories and experiments are available on{" "}
           <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
-            GitHub
+            GitHub Profile →
           </a>
-          .
         </p>
       </div>
     </section>

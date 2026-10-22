@@ -7,29 +7,47 @@ export default function Experience() {
     <section id="experience" aria-labelledby="exp-title">
       <div className="wrap">
         <div className="sec-head reveal">
-          <h2 id="exp-title">Experience</h2>
-          <p>Three internships across Java development and web development.</p>
+          <div className="sec-eyebrow">
+            <span className="sec-num">04</span>
+            <span className="sec-line" aria-hidden="true" />
+            <span className="sec-label">EXPERIENCE &amp; INTERNSHIPS</span>
+          </div>
+          <h2 id="exp-title">
+            Industry Experience &amp; <span className="gradient-text">Internships</span>.
+          </h2>
+          <p>
+            Three technical internships spanning Java enterprise development, frontend architecture, and web systems.
+          </p>
         </div>
+
         <div className="timeline" data-draw>
           {experience.map((role) => (
             <article className={`role reveal${role.current ? " current" : ""}`} key={role.id}>
               <div className="role-head">
                 <div>
+                  <div className="role-badge-row">
+                    <span className="role-company-badge">{role.company}</span>
+                    {role.current && <span className="current-badge">Latest Internship</span>}
+                  </div>
                   <h3>{role.position}</h3>
-                  <p className="co">{role.company}</p>
                 </div>
-                <time dateTime={role.dateTime}>{role.period}</time>
+                <time dateTime={role.dateTime} className="role-time-badge">{role.period}</time>
               </div>
+
               <ul className="points">
                 {role.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
+
               <Chips items={role.technologies} label="Technologies" />
+
               {role.certificateId && (
-                <p className="verify">
-                  <CertificateButton id={role.certificateId}>View internship certificate</CertificateButton>
-                </p>
+                <div className="verify">
+                  <CertificateButton id={role.certificateId} className="link-btn">
+                    <span>View verified internship certificate →</span>
+                  </CertificateButton>
+                </div>
               )}
             </article>
           ))}

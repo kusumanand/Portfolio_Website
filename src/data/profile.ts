@@ -16,12 +16,11 @@ export const profile: Profile = {
 };
 
 export const navItems = [
-  { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "professional", label: "Professional Development" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "certificates", label: "Certificates" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -32,7 +31,7 @@ export const glance: { label: string; value: string }[] = [
   { label: "Experience", value: "3 internships, 2024 to 2026" },
   {
     label: "Projects",
-    value: "HOSTEL-CORE, Medicare Hub, Hotel Operations Hub, Movie Recommendation System",
+    value: "HOSTEL-CORE, Library OS, Medicare Hub, Hotel Operations Hub, Movie Recommendation System",
   },
   { label: "Education", value: "B.Tech AI & ML, 2026. CGPA 7.5" },
 ];

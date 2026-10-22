@@ -54,8 +54,8 @@ export interface Project {
   technologies: string[];
   contribution: string;
   highlights: string[];
-  /** Verified public repository. */
-  githubUrl: string;
+  /** Verified public repository, when available. */
+  githubUrl?: string;
   /** Verified deployment. Omit when none is known: no button is rendered. */
   liveUrl?: string;
   featured: boolean;
@@ -63,6 +63,14 @@ export interface Project {
   preview: PreviewNode[];
   caseStudy?: CaseStudy;
   spotlight?: SpotlightStep[];
+}
+
+export interface SkillCategory {
+  id: string;
+  category: string;
+  badge: string;
+  description: string;
+  skills: string[];
 }
 
 export type EcoKey = "java" | "fullstack" | "ai";

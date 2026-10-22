@@ -148,7 +148,7 @@ export default function Motion() {
         }
         if (!curRaf) curRaf = requestAnimationFrame(curTick);
         const target = event.target as Element | null;
-        cursor.classList.toggle("big", Boolean(target?.closest("a,button,summary,.project,.cert")));
+        cursor.classList.toggle("big", Boolean(target?.closest("a,button,summary,.project,.cert,.skill-cat-card")));
       };
       const onLeave = () => {
         cursor.classList.remove("on");

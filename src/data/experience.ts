@@ -26,6 +26,7 @@ export const experience: Role[] = [
       "Took part in code reviews and wrote clean, maintainable Java code.",
     ],
     technologies: ["Java", "JDBC", "OOP"],
+    certificateId: "internpe-java",
   },
   {
     id: "octanet",
@@ -38,5 +39,6 @@ export const experience: Role[] = [
       "Built a landing page and a to-do list application, and improved UI responsiveness across screen sizes.",
     ],
     technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    certificateId: "octanet-web-dev",
   },
 ];

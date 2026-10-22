@@ -17,9 +17,8 @@ export default function Header() {
     menuBtnRef.current?.focus({ preventScroll: true });
   }, []);
 
-  // Compact, blurred header once the page is scrolled.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
     const raf = requestAnimationFrame(onScroll);
     return () => {
@@ -28,7 +27,7 @@ export default function Header() {
     };
   }, []);
 
-  // Track the section in view.
+  // Track the section in view
   useEffect(() => {
     const sections = navItems
       .map((item) => document.getElementById(item.id))
@@ -39,13 +38,13 @@ export default function Header() {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: "-40% 0px -55% 0px" },
+      { rootMargin: "-30% 0px -55% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
-  // Slide the underline to the active link.
+  // Slide underline to active link
   useEffect(() => {
     const move = () => {
       const nav = navRef.current;
@@ -56,7 +55,7 @@ export default function Header() {
         ind.classList.remove("on");
         return;
       }
-      ind.style.transform = `translateX(${link.offsetLeft + 10}px) scaleX(${link.offsetWidth - 20})`;
+      ind.style.transform = `translateX(${link.offsetLeft + 8}px) scaleX(${link.offsetWidth - 16})`;
       ind.classList.add("on");
     };
     move();
@@ -65,11 +64,10 @@ export default function Header() {
     return () => window.removeEventListener("resize", move);
   }, [active]);
 
-  // Drawer: scroll lock, focus handling, Escape, focus trap, close on desktop.
+  // Drawer accessibility
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
     if (!open) return;
-    // The drawer is still visibility:hidden on the first frame, so wait before moving focus.
     const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 60);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -88,7 +86,7 @@ export default function Header() {
         first.focus();
       }
     };
-    const media = window.matchMedia("(min-width:1180px)");
+    const media = window.matchMedia("(min-width:940px)");
     const onMedia = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -111,7 +109,13 @@ export default function Header() {
       <header className={`site-header${scrolled ? " scrolled" : ""}`}>
         <div className="wrap head-in">
           <a className="brand" href="#home" aria-label={`${profile.name}, home`}>
-            {profile.name}
+            <div className="monogram" aria-hidden="true">
+              <span>KA</span>
+            </div>
+            <div className="brand-text">
+              <span className="brand-name">{profile.name}</span>
+              <span className="brand-role">Software Developer</span>
+            </div>
           </a>
           <nav className="nav-links" ref={navRef} aria-label="Primary">
             <span className="ind" ref={indRef} aria-hidden="true" />
@@ -122,8 +126,17 @@ export default function Header() {
             ))}
           </nav>
           <div className="head-actions">
-            <a className="btn btn-primary btn-sm" href={profile.resumeUrl} download>
-              Download Resume
+            <a className="btn btn-primary btn-sm header-cta" href="#contact">
+              <span>Let&apos;s Talk</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M3 11L11 3M11 3H5M11 3V9"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </a>
             <button
               ref={menuBtnRef}
@@ -143,7 +156,12 @@ export default function Header() {
       <div className="drawer-backdrop" onClick={closeMenu} />
       <aside className="drawer" id="drawer" ref={drawerRef} aria-label="Menu" aria-hidden={!open} inert={!open}>
         <div className="drawer-top">
-          <b>Menu</b>
+          <div className="brand">
+            <div className="monogram" aria-hidden="true">
+              <span>KA</span>
+            </div>
+            <span className="brand-name">{profile.name}</span>
+          </div>
           <button ref={closeBtnRef} className="menu-btn" type="button" aria-label="Close menu" onClick={closeMenu}>
             <CloseIcon />
           </button>
@@ -159,9 +177,14 @@ export default function Header() {
             {item.label}
           </a>
         ))}
-        <a className="btn btn-primary" href={profile.resumeUrl} download>
-          Download Resume
-        </a>
+        <div className="drawer-actions">
+          <a className="btn btn-primary" href="#contact" onClick={() => setOpen(false)}>
+            Let&apos;s Talk →
+          </a>
+          <a className="btn btn-secondary" href={profile.resumeUrl} download>
+            Download Resume
+          </a>
+        </div>
       </aside>
     </>
   );
